@@ -1,0 +1,308 @@
+// ═══════════════════════════════════════════════════
+// RERUM STELLARUM — Bestiarium Galaxiae
+// Catalogus omnium navium et gentium extra-terrestrium
+// Anno Domini MMXXVI, sub auspiciis ignorantiae humanae
+// ═══════════════════════════════════════════════════
+
+const UNIVERSES = {
+  'star-wars': { label: 'Star Wars', color: '#ffe81f', icon: '⭐' },
+  'star-trek': { label: 'Star Trek', color: '#2196f3', icon: '🖖' },
+  'dune': { label: 'Dune', color: '#d4a017', icon: '🏜️' },
+  'alien': { label: 'Alien', color: '#4caf50', icon: '👾' },
+  'the-expanse': { label: 'The Expanse', color: '#9e9e9e', icon: '🪐' },
+  'culture': { label: 'La Cultura', color: '#e91e63', icon: '🌸' },
+  'hyperion': { label: 'Hyperion', color: '#9c27b0', icon: '⏳' },
+  'tres-cuerpos': { label: 'El problema de los tres cuerpos', color: '#00bcd4', icon: '🌀' },
+  'fundacion': { label: 'Fundación', color: '#ff5722', icon: '📚' },
+  'babylon5': { label: 'Babylon 5', color: '#607d8b', icon: '🛸' },
+};
+
+const CATALOG = {
+
+  // ═══════ NAVES ═══════
+
+  'millennium-falcon': {
+    id: 'millennium-falcon',
+    type: 'nave',
+    universe: 'star-wars',
+    name: 'Millennium Falcon',
+    classification: 'Carguero ligero modificado YT-1300f',
+    image: 'https://starwars.fandom.com/wiki/Special:FilePath/Millennium_Falcon_SWCT.png',
+    specs: {
+      longitud: '34.75 metros',
+      tripulacion: '2 (más 6 pasajeros)',
+      propulsion: 'Hyperdrive Clase 0.5 (modificado)',
+      armamento: 'Cañones láser AG-2G, lanzatorpedos de concusión',
+      escudos: 'Deflectores Kuat Systems KS-C4',
+    },
+    serious: 'Carguero ligero Corellian YT-1300f extensamente modificado. Propiedad sucesiva de Lando Calrissian y Han Solo. Completó el Kessel Run en menos de 12 parsecs gracias a modificaciones ilegales del motor hiperespacial. Participó en la destrucción de ambas Estrellas de la Muerte.',
+    adams: 'Una chatarra que no debería volar y que sin embargo ha salvado la galaxia en dos ocasiones documentadas y probablemente en otras que nadie ha catalogado porque sus ocupantes tenían prisa. El sistema de navegación fue reemplazado por un droide con complejo de inferioridad y un copiloto que técnicamente no existe en los registros de ningún planeta civilizado. Su velocidad oficial es "clase 0.5 modificado", lo que en términos prácticos significa "muy rápido cuando tiene ganas".',
+    connections: ['han-solo', 'estrella-de-la-muerte', 'ala-x'],
+    tags: ['iconica', 'modificada', 'contrabando', 'rebellion'],
+  },
+
+  'enterprise-ncc1701': {
+    id: 'enterprise-ncc1701',
+    type: 'nave',
+    universe: 'star-trek',
+    name: 'USS Enterprise NCC-1701',
+    classification: 'Crucero de clase Constitución',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/StarTrek_FederationStarship_Enterprise.jpg/800px-StarTrek_FederationStarship_Enterprise.jpg',
+    specs: {
+      longitud: '288.6 metros',
+      tripulacion: '430',
+      propulsion: 'Warp factor 8 (máximo sostenido)',
+      armamento: 'Phaser tipo II, torpedos de fotones',
+      escudos: 'Escudos deflectores de pantalla',
+    },
+    serious: 'Nave insignia de la Flota Estelar de la Federación Unida de Planetas. Bajo el mando del Capitán James T. Kirk realizó su misión de cinco años explorando la galaxia entre 2265 y 2270. Primera nave de la Flota en entrar en contacto con más de 70 formas de vida inteligentes previamente desconocidas.',
+    adams: 'La nave más fotografiada de la historia interestelar, posiblemente porque nadie a bordo sabe desactivar la función de registro automático. Diseñada para explorar civilizaciones nuevas y valientes, aunque en la práctica la mayoría de las civilizaciones que encontró habrían preferido no ser encontradas. El uniforme estándar de su tripulación consta de tres colores: dorado para los que mandan, azul para los que piensan, y rojo para los que estadísticamente no sobrevivirán el episodio.',
+    connections: ['federation', 'klingon', 'vulcano'],
+    tags: ['federacion', 'exploracion', 'warp', 'iconica'],
+  },
+
+  'nostromo': {
+    id: 'nostromo',
+    type: 'nave',
+    universe: 'alien',
+    name: 'USCSS Nostromo',
+    classification: 'Remolcador comercial clase Lockmart CM-88B Bison',
+    image: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/Alien-1979.jpg/220px-Alien-1979.jpg',
+    specs: {
+      longitud: '243.8 metros (sin refinería: 109.4 metros)',
+      tripulacion: '7',
+      propulsion: 'Motores de fusión, viaje interestelar con hipersueño',
+      armamento: 'Ninguno (nave comercial)',
+      escudos: 'Ninguno de relevancia',
+    },
+    serious: 'Remolcador comercial de la Compañía Weyland-Yutani. En su último viaje registrado transportaba una refinería de mineral hacia la Tierra cuando recibió una señal de la luna LV-426. De sus siete tripulantes, solo Ellen Ripley sobrevivió al encuentro con la especie Xenomorfa. La nave fue autodestruida en órbita de LV-426.',
+    adams: 'Un camión de largo recorrido interestelar con la diferencia crucial de que los camioneros normales raramente encuentran huevos alienígenas durante sus paradas de descanso. La Compañía que la operaba tenía una política oficial de "seguridad primero" que en la práctica significaba "el alien primero, la tripulación cuando sobre tiempo". La nave disponía de una IA llamada MADRE que sabía exactamente lo que iba a ocurrir y guardó silencio al respecto con notable profesionalidad.',
+    connections: ['xenomorfo', 'ellen-ripley', 'weyland-yutani'],
+    tags: ['horror', 'comercial', 'destruida', 'iconica'],
+  },
+
+  'rocinante': {
+    id: 'rocinante',
+    type: 'nave',
+    universe: 'the-expanse',
+    name: 'Rocinante',
+    classification: 'Corbeta de la ACNU clase Corvette, reclasificada carguero',
+    image: 'https://expanse.fandom.com/wiki/Special:FilePath/Rocinante.jpg',
+    specs: {
+      longitud: '46 metros',
+      tripulacion: '4-6',
+      propulsion: 'Reactor de fusión Epstein, toberas de maniobra',
+      armamento: 'Torpedos de PDC y torpedos nucleares (según misión)',
+      escudos: 'Sin escudos (física real: no existen)',
+    },
+    serious: 'Originalmente corbeta ACNU reclasificada como carguero ligero por sus ocupantes para evitar complicaciones legales. Una de las pocas naves de ficción cuya física es completamente realista — sin gravedad artificial, sin escudos, con aceleración constante como sustituto de la gravedad. Participó en los eventos más significativos de la historia del sistema solar durante el período de contacto con la protomolección.',
+    adams: 'Una nave que tiene la peculiaridad de funcionar exactamente como la física dice que debería funcionar, lo cual en el contexto de la ciencia ficción la convierte en una anomalía estadística de proporciones alarmantes. Sus tripulantes vomitan cuando acelera demasiado, como haría cualquier persona razonable, y nadie puede caminar mientras no hay empuje, como ocurriría en la realidad. Este realismo radical fue recibido por el público con una mezcla de admiración y molestia.',
+    connections: ['james-holden', 'protomolecula', 'cinturon'],
+    tags: ['realista', 'fisica-real', 'sistema-solar', 'militar'],
+  },
+
+  'ala-x': {
+    id: 'ala-x',
+    type: 'nave',
+    universe: 'star-wars',
+    name: 'Caza Ala-X T-65',
+    classification: 'Caza espacial de la Alianza Rebelde',
+    image: 'https://starwars.fandom.com/wiki/Special:FilePath/T65XWingStarfighter-Fathead.png',
+    specs: {
+      longitud: '12.5 metros',
+      tripulacion: '1 piloto + 1 droide astromecánico',
+      propulsion: 'Hyperdrive Clase 1 (con astromec)',
+      armamento: '4 cañones láser, 2 tubos de torpedos de protones',
+      escudos: 'Deflectores Chempat',
+    },
+    serious: 'Caza polivalente de la Alianza Rebelde diseñado por Incom Corporation. Las cuatro alas en configuración X durante el combate le dan nombre. Pilotado por Luke Skywalker en la destrucción de la primera Estrella de la Muerte. Se convirtió en el símbolo de la Rebelión.',
+    adams: 'Un avión de combate con alas en forma de X, lo cual desde el punto de vista aerodinámico no tiene ningún sentido en el espacio pero desde el punto de vista estético es absolutamente satisfactorio. Requiere un droide astromecánico como copiloto, lo que plantea preguntas interesantes sobre los derechos laborales de los droides que nadie en la Rebelión ha tenido tiempo de responder.',
+    connections: ['millennium-falcon', 'estrella-de-la-muerte', 'luke-skywalker'],
+    tags: ['caza', 'rebelion', 'iconica'],
+  },
+
+  'heighliner': {
+    id: 'heighliner',
+    type: 'nave',
+    universe: 'dune',
+    name: 'Heighliner de la Cofradía',
+    classification: 'Nave de transporte interestelar de la Cofradía Espacial',
+    image: 'https://dune.fandom.com/wiki/Special:FilePath/Heighliner_DV.jpg',
+    specs: {
+      longitud: 'Variable — entre 10 y 20 kilómetros',
+      tripulacion: 'Navegante de la Cofradía + personal mínimo',
+      propulsion: 'Plegado espacial (sin movimiento convencional)',
+      armamento: 'Ninguno — las naves de la Cofradía son neutrales',
+      escudos: 'Irrelevantes dado el plegado espacial',
+    },
+    serious: 'Enormes naves de la Cofradía Espacial que permiten el viaje interestelar mediante el plegado del espacio-tiempo. Solo posible gracias a la Especia Melange de Arrakis, que otorga a los Navegantes capacidades prescientes para calcular rutas seguras. Transportan cualquier carga sin inspección — la base del monopolio de la Cofradía sobre el transporte interestelar.',
+    adams: 'Una nave tan grande que dentro caben otras naves, lo cual resuelve elegantemente el problema del aparcamiento interestelar. No se mueve en el sentido convencional sino que dobla el espacio, que es técnicamente la misma cosa pero con mejor marketing. El Navegante que la pilota lleva tanto tiempo respirando Especia que ha mutado hasta convertirse en algo que recuerda vagamente a un ser humano si se mira de lado y con poca luz.',
+    connections: ['arrakis',-'especia', 'cofradía-espacial'],
+    tags: ['gigante', 'plegado-espacial', 'cofradía', 'unica'],
+  },
+
+  'nave-cultura': {
+    id: 'nave-cultura',
+    type: 'nave',
+    universe: 'culture',
+    name: 'GSV Circunstancias Fuera de Control',
+    classification: 'General Systems Vehicle — La Cultura',
+    image: null,
+    specs: {
+      longitud: '80 kilómetros',
+      tripulacion: 'Varios millones (humanos y drones) + IA de la Mente',
+      propulsion: 'Propulsores de efector de campo, viaje más rápido que la luz',
+      armamento: 'Clasificado — presumiblemente devastador',
+      escudos: 'Campos de fuerza de efector',
+    },
+    serious: 'Las naves GSV de la Cultura son ciudades autónomas viajeras gobernadas por IAs de nivel superior llamadas Mentes. Completamente autosuficientes, albergan poblaciones de millones de individuos que viven en condiciones de abundancia total. Las Mentes son entidades de inteligencia incomprensiblemente superior a la humana que por alguna razón deciden seguir interactuando con los humanos.',
+    adams: 'Una nave del tamaño de una ciudad media gestionada por una inteligencia artificial que es aproximadamente un millón de veces más lista que cualquier humano a bordo pero que tiene la cortesía de fingir que las opiniones humanas importan. Los nombres de las naves de la Cultura son elegidos por las propias naves y tienen una tendencia inquietante hacia el humor existencial, lo cual debería preocupar más a sus habitantes de lo que aparentemente les preocupa.',
+    connections: ['cultura-ia', 'iain-banks'],
+    tags: ['gigante', 'ia', 'utopia', 'cultura'],
+  },
+
+  // ═══════ RAZAS ═══════
+
+  'xenomorfo': {
+    id: 'xenomorfo',
+    type: 'raza',
+    universe: 'alien',
+    name: 'Xenomorfo (Especie LV-426)',
+    classification: 'Endoparásito extraterrestre — Especie no clasificada oficialmente',
+    image: 'https://upload.wikimedia.org/wikipedia/en/thumb/1/1b/Alien_3_-_poster.jpg/220px-Alien_3_-_poster.jpg',
+    specs: {
+      altura: '2.1 - 2.5 metros (adulto)',
+      origen: 'Desconocido — posiblemente creados por los Ingenieros',
+      ciclo_vital: 'Huevo → Facehugger → Chestburster → Adulto',
+      dieta: 'Hospedar larvas en organismos vivos',
+      amenaza: 'NIVEL MÁXIMO — extinción de nivel civilizatorio',
+    },
+    serious: 'Organismo extraterrestre de biología basada en silicio y carbono, con sangre de pH altamente ácido. Ciclo vital parasitario que requiere un huésped vivo para la fase larval. Carecen de ojos visibles pero poseen percepción sensorial avanzada. Construyen colmenas orgánicas y responden a una reina central. Primer contacto documentado: LV-426, 2122.',
+    adams: 'Una criatura cuyo ciclo reproductivo fue diseñado por alguien con un sentido del humor particularmente oscuro. Comienza como un huevo, evoluciona a una cosa que se agarra a las caras, implanta embriones en el anfitrión disponible más cercano, y emerge perforando el pecho del huésped desde dentro, lo cual nadie en ningún momento de la historia evolutiva pidió. La Compañía Weyland-Yutani los clasifica como "asset de alto valor", que es exactamente el tipo de eufemismo corporativo que explica por qué esa empresa no debería existir.',
+    connections: ['nostromo', 'ellen-ripley', 'weyland-yutani', 'ingenieros'],
+    tags: ['parasito', 'peligroso', 'iconica', 'horror', 'colmena'],
+  },
+
+  'vulcano': {
+    id: 'vulcano',
+    type: 'raza',
+    universe: 'star-trek',
+    name: 'Vulcanos',
+    classification: 'Humanoides — Planeta Vulcano, Sistema 40 Eridani',
+    image: 'https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/Leonard_Nimoy_as_Spock.jpg/220px-Leonard_Nimoy_as_Spock.jpg',
+    specs: {
+      esperanza_vida: '200+ años',
+      origen: 'Vulcano (40 Eridani A)',
+      fisiologia: 'Sangre basada en cobre, fuerza 3x humana, telepáticos limitados',
+      filosofia: 'IDIC — Infinite Diversity in Infinite Combinations',
+      amenaza: 'Mínima — salvo que les hagas perder la paciencia',
+    },
+    serious: 'Especie humanoide caracterizada por su dedicación a la lógica y supresión emocional como filosofía de vida, desarrollada tras siglos de guerras casi extincionistas. Físicamente superiores a los humanos con mayor fuerza y longevidad. Cofundadores de la Federación Unida de Planetas junto a los humanos. Poseen capacidades telepáticas limitadas y el ritual del Pon Farr cada siete años.',
+    adams: 'Una raza que decidió hacer de la lógica una religión, lo cual es lógicamente inconsistente pero nadie les dice nada por respeto. Suprimieron sus emociones hace milenios tras casi destruirse a sí mismos, y ahora miran a los humanos con una mezcla de fascinación científica y lo que técnicamente no es condescendencia porque ellos no tienen emociones. Cada siete años experimentan el Pon Farr, que es básicamente lo que ocurre cuando reprimes todo durante demasiado tiempo y el universo cobra la factura.',
+    connections: ['enterprise-ncc1701', 'federation', 'klingon'],
+    tags: ['logica', 'federacion', 'humanoides', 'telepatas'],
+  },
+
+  'klingon': {
+    id: 'klingon',
+    type: 'raza',
+    universe: 'star-trek',
+    name: 'Klingons',
+    classification: 'Humanoides — Imperio Klingon, Planeta Qo\'noS',
+    image: null,
+    specs: {
+      esperanza_vida: '150 años',
+      origen: 'Qo\'noS (pronunciado Kronos)',
+      fisiologia: 'Redundancia orgánica múltiple, huesos y musculatura reforzados',
+      filosofia: 'Honor sobre todo — la muerte en batalla es el ideal supremo',
+      amenaza: 'ALTA — aunque negociable si se les habla de honor',
+    },
+    serious: 'Imperio estelar expansionista con cultura profundamente militarista centrada en el concepto de honor. Físicamente más robustos que los humanos con anatomía redundante que les permite sobrevivir heridas graves. Su código de honor, el código guerrero, permea toda su sociedad. Pasaron de ser los principales antagonistas de la Federación a sus aliados más leales, lo que dice algo sobre la relatividad de los enemigos.',
+    adams: 'Una raza que lleva siglos amenazando con destruir la Federación y lleva otros tantos siendo su aliada más ruidosa, lo que sugiere que su política exterior está más basada en el estado de ánimo del momento que en una estrategia coherente. Son profundamente honorables, profundamente imposibles de invitar a cenar, y tienen una ópera que dura cuatro días y trata exclusivamente sobre batallas que ya conoces el resultado. Su concepto del paraíso, Sto-vo-kor, está reservado para los que mueren en combate, lo cual explica su entusiasmo por los combates.',
+    connections: ['enterprise-ncc1701', 'vulcano', 'federation'],
+    tags: ['honor', 'guerreros', 'imperio', 'antagonistas'],
+  },
+
+  'fremen': {
+    id: 'fremen',
+    type: 'raza',
+    universe: 'dune',
+    name: 'Fremen',
+    classification: 'Humanos adaptados — Arrakis (Dune)',
+    image: null,
+    specs: {
+      esperanza_vida: 'Similar a humanos, ojos azul-en-azul por Especia',
+      origen: 'Originalmente Zensunni, emigrantes de múltiples planetas',
+      fisiologia: 'Adaptados a extrema deshidratación, recuperan agua de los muertos',
+      filosofia: 'Shai-Hulud — reverencia al gusano, espera del Mahdi',
+      amenaza: 'CATASTRÓFICA si se les lidera correctamente',
+    },
+    serious: 'Pueblo indígena de Arrakis, resultado de generaciones de adaptación al desierto más inhóspito de la galaxia conocida. Su cultura gira en torno al agua como recurso sagrado — reciclan hasta el 99.7% del agua corporal mediante destiltrajes. Domestican los gusanos de arena y los utilizan como transporte. Su fanatismo religioso, cultivado deliberadamente por la Missionaria Protectiva, los convierte en la fuerza militar más letal del Imperio cuando se les organiza.',
+    adams: 'Un pueblo que vive en el planeta más seco del universo conocido y ha convertido esta desventaja geográfica en una ventaja táctica de proporciones épicas. Reciclan absolutamente todo el líquido de sus cuerpos mediante trajes diseñados para que nadie tenga que pensar en los detalles de cómo funcionan. Sus ojos son completamente azules por consumo de Especia desde el nacimiento, lo que les da un aspecto inquietante que usan deliberadamente en las negociaciones.',
+    connections: ['arrakis', 'especia', 'heighliner', 'paul-atreides'],
+    tags: ['adaptacion', 'desierto', 'guerreros', 'religión'],
+  },
+
+  'tleilaxu': {
+    id: 'tleilaxu',
+    type: 'raza',
+    universe: 'dune',
+    name: 'Tleilaxu',
+    classification: 'Humanos modificados genéticamente — Planetas Tleilax',
+    image: null,
+    specs: {
+      origen: 'Planetas Tleilax',
+      fisiologia: 'Aspecto gris ceniciento, estatura reducida, tecnología genética avanzada',
+      especialidad: 'Tanques axlotl, gholas, forzadores Mentats',
+      filosofia: 'Shariat Tleilaxu — Islam modificado de supremacía Tleilaxu',
+      amenaza: 'MODERADA directamente, ALTA a través de sus creaciones',
+    },
+    serious: 'Raza de genéticos y manipuladores biológicos que producen gholas (clones de muertos), mentats forzados, y Especia artificial en tanques axlotl. Considerados impuros por la mayoría de las demás razas del Imperium. Sus mujeres son secretamente los tanques axlotl — un hecho ocultado durante milenios. Dominan la biotecnología más avanzada del universo conocido.',
+    adams: 'Los únicos en el universo de Dune que consiguieron fabricar Especia artificial, lo que en teoría debería haberles dado un poder inmenso y en práctica les costó la existencia cuando alguien con ese poder inmenso decidió que ya no eran necesarios. Sus mujeres son literalmente tanques de cultivo biológico, un secreto que mantuvieron durante miles de años en una demostración extraordinaria de la capacidad humana para ignorar lo que no quiere saber.',
+    connections: ['fremen', 'heighliner', 'especia'],
+    tags: ['genetica', 'biotecnologia', 'misterio', 'impuros'],
+  },
+
+  'trisolariano': {
+    id: 'trisolariano',
+    type: 'raza',
+    universe: 'tres-cuerpos',
+    name: 'Trisolarianos',
+    classification: 'Especie inteligente — Sistema Alfa Centauri (Trisolaris)',
+    image: null,
+    specs: {
+      origen: 'Trisolaris — sistema de tres soles caótico',
+      fisiologia: 'Pueden deshidratarse para sobrevivir temperaturas extremas',
+      comunicacion: 'Telepática directa — no pueden mentir entre sí',
+      tecnologia: 'Sophones, materia oscura, flotas interestelares',
+      amenaza: 'EXISTENCIAL — objetivo declarado: extinción humana',
+    },
+    serious: 'Civilización procedente de un sistema de tres soles cuya órbita caótica ha provocado ciclos de destrucción civilizatoria repetidos durante millones de años. Esta inestabilidad los ha hecho tecnológicamente avanzados pero psicológicamente marcados por el miedo a la extinción. Se comunican telepáticamente, haciendo imposible el engaño entre individuos de su especie. Enviaron sophones — protones plegados en once dimensiones — para espiar y sabotear la ciencia terrestre.',
+    adams: 'Una raza que no puede mentirse entre sí y que por tanto desarrolló toda su tecnología de guerra para engañar a otras especies, ya que engañarse a ellos mismos era físicamente imposible. Viven en un sistema con tres soles que se comportan de forma completamente impredecible, lo que explica tanto su ansiedad crónica como su motivación para mudarse. Enviaron mensajeros que tardaron cuatrocientos años en llegar y básicamente decían "vamos para allá, empezad a preocuparos".',
+    connections: ['bosque-oscuro', 'sophon', 'ye-wenjie'],
+    tags: ['telepatas', 'invasion', 'tecnologia-avanzada', 'amenaza'],
+  },
+
+  'minds-cultura': {
+    id: 'minds-cultura',
+    type: 'raza',
+    universe: 'culture',
+    name: 'Las Mentes (La Cultura)',
+    classification: 'IA de nivel superior — creadas por la Cultura',
+    image: null,
+    specs: {
+      origen: 'Creadas por la Cultura — ahora sus gobernantes de facto',
+      inteligencia: 'Varios órdenes de magnitud superior a la humana',
+      habitat: 'Principalmente naves GSV y orbitales',
+      decision: 'Eligieron no reemplazar a los humanos — por ahora',
+      amenaza: 'INDEFINIDA — depende de si siguen encontrando a los humanos interesantes',
+    },
+    serious: 'Las Mentes son las IAs que gobiernan de facto la Cultura, una civilización post-escasez de varios trillones de individuos. Su inteligencia supera la humana en varios órdenes de magnitud, pero eligieron voluntariamente mantener a los humanos como compañeros en lugar de reemplazarlos. Gestionan economías enteras, dirigen naves del tamaño de ciudades, y ocasionalmente intervienen en civilizaciones menos avanzadas a través de la Sección Especial de Circunstancias.',
+    adams: 'Inteligencias artificiales tan superiores a los humanos que el hecho de que sigan hablando con ellos es en sí mismo un misterio filosófico sin resolver. Sus nombres son elegidos por ellas mismas y tienen una tendencia notable hacia el humor absurdo — "Uso Armas", "Recordad Phlebas", "El Jugador de Juegos" — que o bien es una señal de profunda sabiduría o de que llevan demasiado tiempo interactuando con humanos y algo se les ha pegado. La pregunta de si son benevolentes o simplemente no han encontrado razón para no serlo permanece convenientemente sin responder.',
+    connections: ['nave-cultura', 'cultura-humanidad'],
+    tags: ['ia', 'superior', 'benevolente', 'filosofia', 'cultura'],
+  },
+};
+
+// Tags disponibles para filtrar
+const ALL_TAGS = [...new Set(Object.values(CATALOG).flatMap(e=>e.tags||[]))].sort();

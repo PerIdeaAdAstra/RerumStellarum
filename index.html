@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000005">
+<title>Rerum Stellarum</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ff3000'/><circle cx='50' cy='50' r='20' fill='%23000'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#000005;
+  --red:#ff3000;
+  --red2:#ff6030;
+  --amber:#ffb000;
+  --text:#e0d8d0;
+  --muted:rgba(224,216,208,.4);
+  --border:rgba(255,48,0,.15);
+  --surface:rgba(255,48,0,.05);
+  --font:'Helvetica Neue',Arial,sans-serif;
+  --font-serif:Georgia,'Times New Roman',serif;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font)}
+
+/* ── INTRO — HAL 9000 ── */
+.intro{position:fixed;inset:0;z-index:50;background:#000005;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+#hal-canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none;user-select:none}
+.intro-latin{font-family:var(--font-serif);font-size:clamp(9px,1.5vw,13px);font-weight:400;letter-spacing:clamp(4px,2vw,12px);color:rgba(255,48,0,.4);text-transform:uppercase;margin-bottom:20px;font-style:italic}
+.intro-title{font-family:var(--font-serif);font-size:clamp(32px,8vw,80px);font-weight:400;letter-spacing:clamp(4px,2vw,16px);color:rgba(224,216,208,.9);text-transform:uppercase;line-height:1.1;text-align:center;text-shadow:0 0 40px rgba(255,48,0,.3)}
+.intro-subtitle{font-family:var(--font-serif);font-size:clamp(10px,1.8vw,14px);font-weight:400;letter-spacing:clamp(3px,1.5vw,8px);color:rgba(255,48,0,.5);text-transform:uppercase;margin-top:16px;font-style:italic}
+.intro-tap{position:absolute;bottom:40px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,48,0,.35);animation:blink 2s ease-in-out infinite;font-family:var(--font-serif);font-style:italic}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:.8}}
+/* HAL eye pulse */
+@keyframes hal-pulse{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
+
+/* ── MAIN APP ── */
+#app{position:fixed;inset:0;z-index:10;display:none;flex-direction:column}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(0,0,5,.95);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-serif);font-size:15px;font-weight:400;letter-spacing:3px;color:var(--text);text-transform:uppercase;font-style:italic;white-space:nowrap}
+.logo em{color:var(--red);font-style:italic}
+.sbox{flex:1;position:relative;min-width:0}
+.sinput{width:100%;background:rgba(255,48,0,.06);border:1px solid var(--border);border-radius:4px;padding:7px 12px 7px 28px;color:var(--text);font-size:12px;font-family:var(--font);outline:none;letter-spacing:.5px}
+.sinput::placeholder{color:var(--muted)}
+.sicon{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;opacity:.4;pointer-events:none}
+.sresults{position:absolute;top:calc(100%+4px);left:0;right:0;background:#05000a;border:1px solid var(--border);border-radius:4px;z-index:40;max-height:240px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.8)}
+.sitem{padding:9px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid rgba(255,48,0,.08)}
+.sitem:hover{background:rgba(255,48,0,.08)}
+.ibtn{background:rgba(255,48,0,.08);border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap;font-family:var(--font-serif);font-style:italic;letter-spacing:1px}
+.ibtn.on{color:var(--red);border-color:var(--red)}
+
+/* FILTER BAR */
+.fbar{display:flex;gap:6px;padding:8px 16px;background:rgba(0,0,5,.8);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.fbar::-webkit-scrollbar{display:none}
+.chip{padding:4px 10px;border-radius:2px;border:1px solid rgba(255,48,0,.2);background:rgba(255,48,0,.04);color:rgba(224,216,208,.45);font-size:10px;white-space:nowrap;cursor:pointer;letter-spacing:.5px;transition:all .15s;font-family:var(--font-serif);font-style:italic}
+.chip.on{color:var(--red);border-color:var(--red);background:rgba(255,48,0,.1)}
+.chip-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
+
+/* GRID */
+.grid-wrap{flex:1;overflow-y:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-content:start}
+.grid-wrap::-webkit-scrollbar{width:4px}
+.grid-wrap::-webkit-scrollbar-track{background:transparent}
+.grid-wrap::-webkit-scrollbar-thumb{background:rgba(255,48,0,.3);border-radius:2px}
+
+/* ENTRY CARD */
+.ecard{background:rgba(255,48,0,.04);border:1px solid rgba(255,48,0,.15);border-radius:4px;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s;position:relative}
+.ecard:hover{border-color:var(--red);background:rgba(255,48,0,.08)}
+.ecard-img{width:100%;height:160px;object-fit:cover;background:#05000a;display:block}
+.ecard-imgph{width:100%;height:160px;background:#05000a;display:flex;align-items:center;justify-content:center;font-size:48px;border-bottom:1px solid var(--border)}
+.ecard-body{padding:12px}
+.ecard-meta{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.ecard-type{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;border-radius:2px;font-family:var(--font-serif);font-style:italic}
+.type-nave{background:rgba(33,150,243,.12);color:#64b5f6;border:1px solid rgba(33,150,243,.2)}
+.type-raza{background:rgba(255,48,0,.12);color:var(--red2);border:1px solid rgba(255,48,0,.2)}
+.ecard-universe{font-size:10px;color:var(--muted);letter-spacing:.5px}
+.ecard-name{font-family:var(--font-serif);font-size:16px;font-weight:400;color:var(--text);letter-spacing:.5px;margin-bottom:6px;line-height:1.3}
+.ecard-excerpt{font-size:11px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* DETAIL PANEL */
+.dpanel{position:fixed;top:0;right:0;bottom:0;width:min(520px,50vw);z-index:30;background:#020008;border-left:1px solid var(--border);transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.dpanel.open{transform:translateX(0)}
+.dp-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;background:#020008;border-bottom:1px solid var(--border);z-index:1;flex-shrink:0}
+.dp-type{font-family:var(--font-serif);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-style:italic;color:var(--red)}
+.dp-close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.dp-scroll{overflow-y:auto;flex:1}
+.dp-scroll::-webkit-scrollbar{width:3px}
+.dp-scroll::-webkit-scrollbar-thumb{background:rgba(255,48,0,.3)}
+.dp-cover{width:100%;max-height:280px;object-fit:contain;background:#030010;display:block;border-bottom:1px solid var(--border)}
+.dp-coverph{width:100%;height:200px;background:#030010;display:flex;align-items:center;justify-content:center;font-size:72px;border-bottom:1px solid var(--border)}
+.dp-body{padding:16px 18px 40px}
+.dp-universe{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-family:var(--font-serif);font-style:italic}
+.dp-name{font-family:var(--font-serif);font-size:clamp(20px,4vw,28px);font-weight:400;letter-spacing:1px;color:var(--text);margin-bottom:4px;line-height:1.2}
+.dp-class{font-size:11px;color:var(--muted);letter-spacing:.5px;margin-bottom:16px;font-style:italic}
+.dp-section{font-family:var(--font-serif);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin:16px 0 8px;font-style:italic;border-bottom:1px solid var(--border);padding-bottom:4px}
+.dp-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.dp-spec{background:rgba(255,48,0,.04);border:1px solid rgba(255,48,0,.1);border-radius:3px;padding:8px 10px}
+.dp-spec-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:3px;font-family:var(--font-serif);font-style:italic}
+.dp-spec-val{font-size:11px;color:var(--text);line-height:1.5}
+.dp-serious{font-size:13px;color:rgba(224,216,208,.7);line-height:1.8;font-family:var(--font-serif)}
+.dp-adams{font-size:13px;color:rgba(224,216,208,.65);line-height:1.85;font-family:var(--font-serif);font-style:italic;border-left:2px solid var(--red);padding-left:14px}
+.dp-adams-label{font-size:10px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:6px;font-style:normal}
+.tag-list{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:9px;padding:2px 8px;border-radius:2px;border:1px solid rgba(255,48,0,.2);color:var(--muted);letter-spacing:.5px;font-family:var(--font-serif);font-style:italic}
+
+/* TOGGLE SERIOUS/ADAMS */
+.mode-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.mtbtn{flex:1;padding:7px;background:none;border:none;font-family:var(--font-serif);font-size:11px;font-style:italic;letter-spacing:1px;cursor:pointer;color:var(--muted);transition:all .15s}
+.mtbtn.on{background:rgba(255,48,0,.12);color:var(--red)}
+
+@media(max-width:680px){
+  .dpanel{top:auto;right:0;left:0;bottom:0;width:100%;height:78vh;border-left:none;border-top:1px solid var(--border);transform:translateY(100%)}
+  .dpanel.open{transform:translateY(0)}
+  .dp-specs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+
+<!-- INTRO — HAL 9000 -->
+<div class="intro" id="intro" onclick="startApp()">
+  <canvas id="hal-canvas"></canvas>
+  <div class="intro-content">
+    <div class="intro-latin">Catalogus Omnium Rerum Extra-Terrestrium</div>
+    <div class="intro-title">Rerum<br>Stellarum</div>
+    <div class="intro-subtitle">Bestiarium Galaxiae · Anno MMXXVI</div>
+  </div>
+  <div class="intro-tap">toca para consultar el archivo</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="logo"><em>Rerum</em> Stellarum</div>
+    <div class="sbox">
+      <span class="sicon">◎</span>
+      <input class="sinput" id="sinput" placeholder="buscar nave, raza, universo..." autocomplete="off" oninput="onSearch(this.value)" onfocus="onSearch(this.value)">
+      <div class="sresults" id="sresults" style="display:none"></div>
+    </div>
+    <button class="ibtn on" id="btn-all" onclick="setTypeFilter(null)">Todo</button>
+    <button class="ibtn" id="btn-nave" onclick="setTypeFilter('nave')">Naves</button>
+    <button class="ibtn" id="btn-raza" onclick="setTypeFilter('raza')">Razas</button>
+  </div>
+
+  <!-- FILTER BAR — universes -->
+  <div class="fbar" id="fbar"></div>
+
+  <!-- GRID -->
+  <div class="grid-wrap" id="grid"></div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="dpanel" id="dpanel">
+  <div class="dp-head">
+    <span class="dp-type" id="dp-type">entrada</span>
+    <button class="dp-close" onclick="closeDetail()">×</button>
+  </div>
+  <div class="dp-scroll">
+    <div id="dp-cover"></div>
+    <div class="dp-body" id="dp-body"></div>
+  </div>
+</div>
+
+<script>
+// ── STATE ────────────────────────────────
+let typeFilter=null,uniFilter=null,textFilter='';
+let currentMode='serious'; // 'serious' | 'adams'
+let currentEntry=null;
+
+// ── HAL 9000 INTRO ───────────────────────
+function initHAL(){
+  const cv=document.getElementById('hal-canvas');
+  const ctx=cv.getContext('2d');
+  let W,H,t=0;
+
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+
+  function draw(){
+    if(!document.getElementById('intro')||document.getElementById('intro').style.display==='none')return;
+    t+=.008;
+    ctx.clearRect(0,0,W,H);
+
+    // Deep black background
+    ctx.fillStyle='#000005';ctx.fillRect(0,0,W,H);
+
+    const cx=W/2,cy=H/2;
+    const maxR=Math.min(W,H)*.42;
+
+    // Outer glow rings
+    for(let i=5;i>0;i--){
+      const r=maxR*(1+i*.08);
+      const alpha=(.04-i*.006)*(1+Math.sin(t)*.1);
+      const g=ctx.createRadialGradient(cx,cy,r*.7,cx,cy,r);
+      g.addColorStop(0,`rgba(255,40,0,${alpha})`);
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+    }
+
+    // Main HAL eye — red iris
+    const irisR=maxR;
+    const irisG=ctx.createRadialGradient(cx-irisR*.15,cy-irisR*.1,0,cx,cy,irisR);
+    irisG.addColorStop(0,'rgba(255,80,0,.95)');
+    irisG.addColorStop(.3,'rgba(220,30,0,.9)');
+    irisG.addColorStop(.65,'rgba(160,10,0,.85)');
+    irisG.addColorStop(.85,'rgba(80,0,0,.7)');
+    irisG.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=irisG;ctx.beginPath();ctx.arc(cx,cy,irisR,0,Math.PI*2);ctx.fill();
+
+    // Iris texture rings
+    for(let i=1;i<8;i++){
+      const r=irisR*(i/8);
+      const alpha=.06+Math.sin(t*2+i)*.02;
+      ctx.strokeStyle=`rgba(255,${40+i*10},0,${alpha})`;
+      ctx.lineWidth=.5;
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+    }
+
+    // Iris spokes
+    for(let i=0;i<24;i++){
+      const angle=(i/24)*Math.PI*2+t*.1;
+      const r1=irisR*.15;const r2=irisR*.85;
+      const alpha=.04+Math.sin(t+i*.5)*.02;
+      ctx.strokeStyle=`rgba(255,20,0,${alpha})`;
+      ctx.lineWidth=.5;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(angle)*r1,cy+Math.sin(angle)*r1);
+      ctx.lineTo(cx+Math.cos(angle)*r2,cy+Math.sin(angle)*r2);
+      ctx.stroke();
+    }
+
+    // Pupil — deep black
+    const pupilR=irisR*.18;
+    const pupilG=ctx.createRadialGradient(cx,cy,0,cx,cy,pupilR);
+    pupilG.addColorStop(0,'rgba(0,0,0,1)');
+    pupilG.addColorStop(.7,'rgba(5,0,10,1)');
+    pupilG.addColorStop(1,'rgba(15,0,5,.9)');
+    ctx.fillStyle=pupilG;ctx.beginPath();ctx.arc(cx,cy,pupilR,0,Math.PI*2);ctx.fill();
+
+    // Pupil glint — tiny white reflection
+    const glintX=cx-pupilR*.3,glintY=cy-pupilR*.3;
+    const glintG=ctx.createRadialGradient(glintX,glintY,0,glintX,glintY,pupilR*.25);
+    glintG.addColorStop(0,`rgba(255,255,255,${.15+Math.sin(t*3)*.05})`);
+    glintG.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=glintG;ctx.beginPath();ctx.arc(glintX,glintY,pupilR*.25,0,Math.PI*2);ctx.fill();
+
+    // Scanning line — horizontal red line that moves
+    const scanY=cy+Math.sin(t*1.5)*irisR*.6;
+    const scanG=ctx.createLinearGradient(cx-irisR,scanY,cx+irisR,scanY);
+    scanG.addColorStop(0,'rgba(255,40,0,0)');
+    scanG.addColorStop(.4,`rgba(255,40,0,${.06+Math.sin(t*2)*.02})`);
+    scanG.addColorStop(.5,`rgba(255,80,0,${.12+Math.sin(t*2)*.04})`);
+    scanG.addColorStop(.6,`rgba(255,40,0,${.06+Math.sin(t*2)*.02})`);
+    scanG.addColorStop(1,'rgba(255,40,0,0)');
+    ctx.fillStyle=scanG;ctx.fillRect(cx-irisR,scanY-1,irisR*2,3);
+
+    // Stars — distant and dim
+    if(t<.1){
+      window._halStars=[];
+      for(let i=0;i<200;i++){
+        const angle=Math.random()*Math.PI*2;
+        const dist=irisR*(1.1+Math.random()*.8);
+        window._halStars.push({
+          x:cx+Math.cos(angle)*dist,y:cy+Math.sin(angle)*dist,
+          r:Math.random()*.8+.2,a:Math.random()*.5,
+          da:(.002+Math.random()*.004)*(Math.random()<.5?1:-1)
+        });
+      }
+    }
+    if(window._halStars){
+      window._halStars.forEach(s=>{
+        s.a+=s.da;if(s.a>.6||s.a<.05)s.da*=-1;
+        ctx.fillStyle=`rgba(224,216,208,${s.a})`;
+        ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+      });
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ── BUILD UI ─────────────────────────────
+function buildFilterBar(){
+  const bar=document.getElementById('fbar');
+  bar.innerHTML=`<span class="chip on" id="uni-null" onclick="setUniFilter(null)">Todos los universos</span>`+
+  Object.entries(UNIVERSES).map(([k,u])=>
+    `<span class="chip" id="uni-${k}" style="border-color:${u.color}44;--uc:${u.color}" onclick="setUniFilter('${k}')"><span class="chip-dot" style="background:${u.color}"></span>${u.label}</span>`
+  ).join('');
+}
+
+function buildGrid(){
+  const entries=Object.values(CATALOG).filter(e=>{
+    if(typeFilter&&e.type!==typeFilter)return false;
+    if(uniFilter&&e.universe!==uniFilter)return false;
+    if(textFilter){
+      const q=textFilter.toLowerCase();
+      return e.name.toLowerCase().includes(q)||
+             e.classification?.toLowerCase().includes(q)||
+             e.serious?.toLowerCase().includes(q)||
+             (UNIVERSES[e.universe]?.label||'').toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  const grid=document.getElementById('grid');
+  if(!entries.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--muted);font-family:var(--font-serif);font-style:italic">Nihil inventum est.</div>`;
+    return;
+  }
+
+  grid.innerHTML=entries.map(e=>{
+    const u=UNIVERSES[e.universe]||{label:e.universe,color:'#888',icon:'?'};
+    const imgHtml=e.image
+      ?`<img class="ecard-img" src="${e.image}" alt="${e.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">${u.icon?`<div class="ecard-imgph" style="display:none">${u.icon}</div>`:''}`
+      :`<div class="ecard-imgph">${u.icon}</div>`;
+    return`<div class="ecard" onclick="openDetail('${e.id}')">
+      ${imgHtml}
+      <div class="ecard-body">
+        <div class="ecard-meta">
+          <span class="ecard-type type-${e.type}">${e.type==='nave'?'Navis':'Gens'}</span>
+          <span class="ecard-universe" style="color:${u.color}88">${u.label}</span>
+        </div>
+        <div class="ecard-name">${e.name}</div>
+        <div class="ecard-excerpt">${e.serious||''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── DETAIL PANEL ─────────────────────────
+function openDetail(id){
+  const e=CATALOG[id];if(!e)return;
+  currentEntry=e;
+  const u=UNIVERSES[e.universe]||{label:e.universe,color:'#888',icon:'?'};
+
+  document.getElementById('dp-type').textContent=e.type==='nave'?'Navis':'Gens';
+
+  // Cover
+  const coverEl=document.getElementById('dp-cover');
+  coverEl.innerHTML=e.image
+    ?`<img class="dp-cover" src="${e.image}" alt="${e.name}" onerror="this.parentNode.innerHTML='<div class=\\'dp-coverph\\'>${u.icon}</div>'">`
+    :`<div class="dp-coverph">${u.icon}</div>`;
+
+  // Specs HTML
+  const specsHtml=e.specs?`
+    <div class="dp-section">Ficha técnica</div>
+    <div class="dp-specs">
+      ${Object.entries(e.specs).map(([k,v])=>`
+        <div class="dp-spec">
+          <div class="dp-spec-label">${k.replace(/_/g,' ')}</div>
+          <div class="dp-spec-val">${v}</div>
+        </div>`).join('')}
+    </div>`:'';
+
+  // Tags
+  const tagsHtml=e.tags?.length?`
+    <div class="dp-section">Clasificación</div>
+    <div class="tag-list">${e.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:'';
+
+  document.getElementById('dp-body').innerHTML=`
+    <div class="dp-universe" style="color:${u.color}">${u.icon} ${u.label}</div>
+    <div class="dp-name">${e.name}</div>
+    <div class="dp-class">${e.classification||''}</div>
+    ${specsHtml}
+    <div class="mode-toggle">
+      <button class="mtbtn on" id="mt-serious" onclick="setMode('serious')">◉ Relatio Seria</button>
+      <button class="mtbtn" id="mt-adams" onclick="setMode('adams')">◎ Vox Ironica</button>
+    </div>
+    <div id="dp-narrative"></div>
+    ${tagsHtml}`;
+
+  renderNarrative();
+  document.getElementById('dpanel').classList.add('open');
+  // Shift grid
+  if(window.innerWidth>680){
+    document.getElementById('app').style.marginRight=`min(520px,50vw)`;
+  }
+}
+
+function renderNarrative(){
+  const e=currentEntry;if(!e)return;
+  const el=document.getElementById('dp-narrative');
+  if(!el)return;
+  const mt_s=document.getElementById('mt-serious');
+  const mt_a=document.getElementById('mt-adams');
+  if(currentMode==='serious'){
+    if(mt_s)mt_s.classList.add('on');
+    if(mt_a)mt_a.classList.remove('on');
+    el.innerHTML=`<div class="dp-section">Relatio Seria</div><div class="dp-serious">${e.serious||'Non inventum.'}</div>`;
+  } else {
+    if(mt_a)mt_a.classList.add('on');
+    if(mt_s)mt_s.classList.remove('on');
+    el.innerHTML=`<div class="dp-section">Vox Ironica</div>
+      <div class="dp-adams-label">secundum Adamsum</div>
+      <div class="dp-adams">${e.adams||'Vox deest.'}</div>`;
+  }
+}
+
+function setMode(mode){
+  currentMode=mode;
+  renderNarrative();
+}
+
+function closeDetail(){
+  document.getElementById('dpanel').classList.remove('open');
+  document.getElementById('app').style.marginRight='0';
+  currentEntry=null;
+}
+
+// ── FILTERS ──────────────────────────────
+function setTypeFilter(t){
+  typeFilter=t;
+  ['all','nave','raza'].forEach(k=>{
+    document.getElementById('btn-'+k)?.classList.toggle('on',
+      (k==='all'&&!t)||(k===t)
+    );
+  });
+  buildGrid();
+}
+
+function setUniFilter(k){
+  uniFilter=k;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.getElementById('uni-'+(k||'null'))?.classList.add('on');
+  buildGrid();
+}
+
+function onSearch(q){
+  textFilter=q.trim();
+  const res=document.getElementById('sresults');
+  if(!q.trim()){res.style.display='none';buildGrid();return;}
+  buildGrid();
+  // Autocomplete
+  const matches=Object.values(CATALOG).filter(e=>e.name.toLowerCase().includes(q.toLowerCase())).slice(0,6);
+  if(!matches.length){res.style.display='none';return;}
+  res.style.display='block';
+  res.innerHTML=matches.map(e=>`<div class="sitem" onclick="openDetail('${e.id}');document.getElementById('sinput').value='${e.name.replace(/'/g,"\\'")}';document.getElementById('sresults').style.display='none'">${UNIVERSES[e.universe]?.icon||'?'} <b>${e.name}</b> <span style="color:var(--muted);font-size:10px">${UNIVERSES[e.universe]?.label||''}</span></div>`).join('');
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))document.getElementById('sresults').style.display='none';});
+
+// ── START ─────────────────────────────────
+function startApp(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('app').style.flexDirection='column';
+}
+
+// ── BOOT ──────────────────────────────────
+window.addEventListener('load',function(){
+  initHAL();
+  buildFilterBar();
+  buildGrid();
+  window.appReady=true;
+  const introEl=document.getElementById('intro');
+  if(introEl)introEl.onclick=startApp;
+});
+</script>
+</body>
+</html>
